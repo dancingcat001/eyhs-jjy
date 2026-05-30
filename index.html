@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전준영의 정보 동아리 프로젝트 포트폴리오</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Gmarket+Sans:wght@300;500;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // 클래스 기반 다크 모드 설정 활성화
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        title: ['Gmarket Sans', 'sans-serif'],
+                        code: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        dark: {
+                            900: '#0b0f19',
+                            800: '#151b2d',
+                            700: '#1f2942',
+                            600: '#2d3b5c',
+                        },
+                        cat: {
+                            100: '#fff5f5',
+                            200: '#ffe3e3',
+                            300: '#ffb3b3',
+                            500: '#ff8080',
+                            900: '#2b1a1a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            overflow-x: hidden;
+        }
+        .glow-effect {
+            position: relative;
+        }
+        .glow-effect::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(to bottom right, #6366f1, #a855f7, transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #1f2942;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+
+        /* 고양이 모드 배경 스크롤 애니메이션 */
+        @keyframes floatingPaws {
+            0% { background-position: 0 0; }
+            100% { background-position: 120px 120px; }
+        }
+
+        /* 고양이 모드 활성화 시 스타일 */
+        .cat-active {
+            /* 정밀하게 가공된 귀여운 고양이 발바닥 실루엣 SVG 패턴 배경 */
+            background-color: #faf0e6 !important; /* 포근한 밀크티 베이지 색상 */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30,35 C33,35 34.5,38 34.5,40 C34.5,43 32,45 30,45 C28,45 25.5,43 25.5,40 C25.5,38 27,35 30,35 Z M24,31 C25.5,31 26.5,32.5 26.5,34 C26.5,35.5 25,37 23.5,37 C22,37 21,35.5 21,34 C21,32.5 22.5,31 24,31 Z M36,31 C37.5,31 39,32.5 39,34 C39,35.5 38,37 36.5,37 C35,37 34,35.5 34,34 C34,32.5 34.5,31 36,31 Z M18,36 C19.2,36 20,37.2 20,38.5 C20,39.8 19,41 17.8,41 C16.6,41 15.8,39.8 15.8,38.5 C15.8,37.2 16.8,36 18,36 Z M42,36 C43.2,36 44.2,37.2 44.2,38.5 C44.2,39.8 43.4,41 42.2,41 C41,41 40,39.8 40,38.5 C40,37.2 40.8,36 42,36 Z' fill='%23ffb3b3' fill-opacity='0.4'/%3E%3C/svg%3E") !important;
+            background-size: 60px 60px !important;
+            animation: floatingPaws 20s linear infinite !important;
+            transition: none !important;
+        }
+
+        .dark .cat-active {
+            background-color: #1a1111 !important; /* 포근한 밤샘 짙은 갈색 */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30,35 C33,35 34.5,38 34.5,40 C34.5,43 32,45 30,45 C28,45 25.5,43 25.5,40 C25.5,38 27,35 30,35 Z M24,31 C25.5,31 26.5,32.5 26.5,34 C26.5,35.5 25,37 23.5,37 C22,37 21,35.5 21,34 C21,32.5 22.5,31 24,31 Z M36,31 C37.5,31 39,32.5 39,34 C39,35.5 38,37 36.5,37 C35,37 34,35.5 34,34 C34,32.5 34.5,31 36,31 Z M18,36 C19.2,36 20,37.2 20,38.5 C20,39.8 19,41 17.8,41 C16.6,41 15.8,39.8 15.8,38.5 C15.8,37.2 16.8,36 18,36 Z M42,36 C43.2,36 44.2,37.2 44.2,38.5 C44.2,39.8 43.4,41 42.2,41 C41,41 40,39.8 40,38.5 C40,37.2 40.8,36 42,36 Z' fill='%235c3a3a' fill-opacity='0.5'/%3E%3C/svg%3E") !important;
+            background-size: 60px 60px !important;
+            animation: floatingPaws 20s linear infinite !important;
+            transition: none !important;
+        }
+
+        /* 고양이 모드용 러블리한 핑크 투명 유리 효과 */
+        .cat-active .cat-translucent {
+            background-color: rgba(255, 245, 245, 0.75) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            border-color: rgba(255, 179, 179, 0.5) !important;
+        }
+
+        .dark .cat-active .cat-translucent {
+            background-color: rgba(43, 26, 26, 0.8) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            border-color: rgba(128, 64, 64, 0.5) !important;
+        }
+
+        /* 고양이 모드 활성화 시 내부 개별 카드 스타일 교체 */
+        .cat-active .project-card,
+        .cat-active #guestbook-form,
+        .cat-active #guestbook-list > div,
+        .cat-active #skills .grid > div {
+            background-color: rgba(255, 255, 255, 0.85) !important;
+            backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
+            border-color: #ffccd5 !important;
+            border-width: 2px !important;
+            color: #3d2424 !important;
+            border-radius: 24px !important;
+            box-shadow: 0 8px 16px -4px rgba(255, 182, 193, 0.3) !important;
+        }
+
+        .dark .cat-active .project-card,
+        .dark .cat-active #guestbook-form,
+        .dark .cat-active #guestbook-list > div,
+        .dark .cat-active #skills .grid > div {
+            background-color: rgba(43, 26, 26, 0.85) !important;
+            backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
+            border-color: #5c3a3a !important;
+            border-width: 2px !important;
+            color: #ffebe6 !important;
+            border-radius: 24px !important;
+            box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.5) !important;
+        }
+
+        /* 고양이 모드 텍스트 폰트 및 컬러 섬세 조정 */
+        .cat-active .project-card p,
+        .cat-active #skills .grid span,
+        .cat-active #skills .grid li,
+        .cat-active #guestbook p {
+            color: #5c4040 !important;
+        }
+        .dark .cat-active .project-card p,
+        .dark .cat-active #skills .grid span,
+        .dark .cat-active #skills .grid li,
+        .dark .cat-active #guestbook p {
+            color: #d9b8b8 !important;
+        }
+
+        /* 발바닥 흔적 마우스 오버 이펙트 */
+        .cat-active .project-card:hover {
+            transform: translateY(-8px) scale(1.02) !important;
+            border-color: #ff8080 !important;
+        }
+    </style>
+</head>
+<body id="main-body" class="bg-slate-50 dark:bg-dark-900 text-slate-800 dark:text-gray-300 transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-white/80 dark:bg-dark-900/80 backdrop-blur-md border-b border-gray-200 dark:border-dark-700 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2 font-title font-bold text-lg text-slate-900 dark:text-white tracking-wider">
+                <span class="text-brand-500 font-code">&lt;</span>
+                <span>JUNYEONG</span>
+                <span class="text-brand-500 font-code">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-600 dark:text-gray-400">
+                <a href="#about" class="hover:text-brand-600 dark:hover:text-white transition-colors">소개</a>
+                <a href="#projects" class="hover:text-brand-600 dark:hover:text-white transition-colors">프로젝트</a>
+                <a href="#skills" class="hover:text-brand-600 dark:hover:text-white transition-colors">기술 스택</a>
+                <a href="#guestbook" class="hover:text-brand-600 dark:hover:text-white transition-colors">방명록</a>
+            </nav>
+            
+            <div class="flex items-center space-x-2">
+                <!-- Cat Theme Toggle Button -->
+                <button onclick="toggleCatMode()" id="cat-btn" class="w-10 h-10 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-dark-800 dark:hover:bg-dark-700 border border-gray-200 dark:border-dark-700 text-gray-600 dark:text-gray-300 flex items-center justify-center transition-all transform hover:scale-105 active:scale-95" title="야옹이 테마">
+                    <i class="fa-solid fa-cat text-lg text-rose-400 animate-bounce" style="animation-duration: 2.5s"></i>
+                </button>
+                <!-- Dark/Light Theme Toggle Button -->
+                <button onclick="toggleTheme()" class="w-10 h-10 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-dark-800 dark:hover:bg-dark-700 border border-gray-200 dark:border-dark-700 text-gray-600 dark:text-gray-300 flex items-center justify-center transition-all transform hover:scale-105 active:scale-95" title="테마 변경">
+                    <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+                </button>
+                <button onclick="scrollToGuestbook()" class="bg-brand-600 hover:bg-brand-500 text-white text-xs px-4 py-2 rounded-full font-bold transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-brand-600/20">
+                    피드백 남기기
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Banner (Hero Section) -->
+    <section id="hero" class="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden flex items-center">
+        <!-- Background decorative elements -->
+        <div class="absolute top-1/4 left-1/10 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 right-1/10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-6xl opacity-10 dark:opacity-10 opacity-30 pointer-events-none">
+            <div class="w-full h-full bg-[radial-gradient(#6366f1_1px,transparent_1px)] dark:bg-[radial-gradient(#1f2942_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <div class="inline-flex items-center space-x-2 bg-white dark:bg-dark-800 border border-gray-200 dark:border-dark-700 px-3 py-1.5 rounded-full text-xs text-brand-600 dark:text-brand-100 mb-6 font-code shadow-sm">
+                <span class="flex h-2 w-2 relative">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span>언양고등학교 정보 동아리 부원</span>
+            </div>
+            <h1 class="font-title text-4xl md:text-6xl font-bold tracking-tight text-slate-950 dark:text-white mb-6 leading-tight">
+                아이디어를 코드로 실현하는<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-indigo-500 to-purple-600 dark:from-brand-500 dark:via-indigo-400 dark:to-purple-500">개발자 전준영</span>입니다.
+            </h1>
+            <p class="text-slate-600 dark:text-gray-400 md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                디지털 세상을 움직이는 논리에 매료되어 고등학교 정보 동아리에서 끊임없이 탐구하고 있습니다. 사용자의 경험을 고민하며 만든 저의 프로젝트들을 소개합니다.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#projects" class="bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-semibold px-8 py-3.5 rounded-xl transition-all shadow-lg shadow-brand-600/30 text-center">
+                    프로젝트 보러가기
+                </a>
+                <a href="#about" class="bg-white dark:bg-dark-800 hover:bg-gray-50 dark:hover:bg-dark-700 border border-gray-200 dark:border-dark-700 text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white font-semibold px-8 py-3.5 rounded-xl transition-all text-center shadow-sm">
+                    내 소개 보기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-20 bg-white dark:bg-dark-800/40 border-y border-gray-200 dark:border-dark-800 transition-colors duration-300 cat-translucent">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-5 flex justify-center">
+                    <!-- Profile Card Overlay -->
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden glow-effect shadow-2xl p-2 bg-white dark:bg-dark-800">
+                        <!-- Custom Gradient/Illustrative profile placeholder -->
+                        <div class="w-full h-full bg-gradient-to-br from-slate-100 via-indigo-50 to-purple-50 dark:from-dark-700 dark:via-brand-900 dark:to-purple-900 rounded-xl flex flex-col items-center justify-center relative overflow-hidden">
+                            <div class="absolute -top-12 -right-12 w-32 h-32 bg-brand-500/20 rounded-full blur-xl"></div>
+                            <!-- Icon Representing Junyeong -->
+                            <i id="avatar-icon" class="fa-solid fa-laptop-code text-6xl text-brand-600 dark:text-brand-500 mb-4 animate-bounce" style="animation-duration: 3s"></i>
+                            <span class="font-title text-xl font-bold tracking-wider text-slate-900 dark:text-white">전준영 (JunYeong)</span>
+                            <span class="text-xs text-brand-600 dark:text-brand-100 mt-2 opacity-80">Eonyang High School</span>
+                            <span class="text-[10px] font-code text-slate-500 dark:text-gray-400 mt-1">Grade 2 / Information Club</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-7 space-y-6">
+                    <div class="inline-block text-brand-600 dark:text-brand-500 font-code font-bold tracking-widest text-xs uppercase" id="about-badge">
+                        ABOUT ME
+                    </div>
+                    <h2 class="font-title text-3xl font-bold text-slate-950 dark:text-white" id="about-title">
+                        즐겁게 몰입하고, 끈기 있게 구현합니다.
+                    </h2>
+                    <p class="text-slate-600 dark:text-gray-400 leading-relaxed">
+                        기술은 일상의 불편함을 해결하는 열쇠라고 믿습니다. 동아리 활동을 통해 친구들과 협업하며 아이디어를 구체화하고, 실제 작동하는 코드로 빌드해 내는 과정에서 큰 성취감을 느낍니다.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="bg-gray-50 dark:bg-dark-800 p-4 rounded-xl border border-gray-200 dark:border-dark-700 transition-colors duration-300">
+                            <div class="text-brand-600 dark:text-brand-500 text-lg mb-1" id="card-icon-1"><i class="fa-solid fa-code"></i></div>
+                            <div class="text-sm font-bold text-slate-900 dark:text-white">관심 분야</div>
+                            <div class="text-xs text-slate-500 dark:text-gray-400 mt-1">웹 프론트엔드, AI 모델 활용, 게임 개발</div>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-dark-800 p-4 rounded-xl border border-gray-200 dark:border-dark-700 transition-colors duration-300">
+                            <div class="text-brand-600 dark:text-brand-500 text-lg mb-1" id="card-icon-2"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div class="text-sm font-bold text-slate-900 dark:text-white">활동 목표</div>
+                            <div class="text-xs text-slate-500 dark:text-gray-400 mt-1">동아리 전시회 성공적 개최, 유용한 서비스 런칭</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section (Interactive Showcase) -->
+    <section id="projects" class="py-20">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <div class="text-brand-600 dark:text-brand-500 font-code font-bold tracking-widest text-xs uppercase mb-2" id="work-badge">
+                        MY WORK
+                    </div>
+                    <h2 class="font-title text-3xl font-bold text-slate-950 dark:text-white" id="work-title">
+                        프로젝트 쇼케이스
+                    </h2>
+                </div>
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="filter-buttons">
+                    <button id="filter-all" onclick="filterProjects('all')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-brand-600 text-white transition-all">전체</button>
+                    <button onclick="filterProjects('web')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-dark-800 text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white border border-gray-200 dark:border-transparent transition-all shadow-sm">Web/App</button>
+                    <button onclick="filterProjects('ai')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-dark-800 text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white border border-gray-200 dark:border-transparent transition-all shadow-sm">AI/Data</button>
+                    <button onclick="filterProjects('game')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-dark-800 text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white border border-gray-200 dark:border-transparent transition-all shadow-sm">Game/Fun</button>
+                </div>
+            </div>
+
+            <!-- Project Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="project-grid">
+                <!-- Project Card 1 -->
+                <div class="project-card bg-white dark:bg-dark-800 border border-gray-200 dark:border-dark-700 rounded-2xl overflow-hidden hover:border-brand-500 dark:hover:border-brand-500 transition-all duration-300 group cursor-pointer shadow-sm hover:shadow-xl animate-all" data-category="web" onclick="openModal(0)">
+                    <div class="relative h-48 bg-gradient-to-br from-indigo-100 to-indigo-200 dark:from-indigo-900 dark:to-slate-900 flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-brand-900/5 dark:bg-black/40 group-hover:opacity-80 transition-all"></div>
+                        <i class="fa-solid fa-utensils text-5xl text-brand-600 dark:text-brand-100 group-hover:scale-110 transition-transform"></i>
+                        <span class="absolute top-4 left-4 bg-brand-600 text-[10px] font-bold px-2 py-1 rounded text-white project-tag">Web App</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-title text-lg font-bold text-slate-950 dark:text-white mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">언양고 급식 정보 알리미</h3>
+                        <p class="text-sm text-slate-600 dark:text-gray-400 line-clamp-2">NEIS API를 연동하여 오늘의 급식 메뉴와 칼로리 정보를 깔끔하게 보여주는 웹앱 서비스입니다.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-4 card-badges">
+                            <span class="text-[10px] font-code bg-gray-100 dark:bg-dark-700 px-2 py-0.5 rounded text-slate-700 dark:text-gray-300">HTML/CSS</span>
+                            <span class="text-[10px] font-code bg-gray-100 dark:bg-dark-700 px-2 py-0.5 rounded text-slate-700 dark:text-gray-300">JavaScript</span>
+                            <span class="text-[10px] font-code bg-gray-100 dark:bg-dark-700 px-2 py-0.5 rounded text-slate-700 dark:text-gray-300">NEIS API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="project-card bg-white dark:bg-dark-800 border border-gray-200 dark:border-dark-700 rounded-2xl overflow-hidden hover:border-brand-500 dark:hover:border-brand-500 transition-all duration-300 group cursor-pointer shadow-sm hover:shadow-xl animate-all" data-category="ai" onclick="openModal(1)">
+                    <div class="relative h-48 bg-gradient-to-br from-purple-100 to-purple-200 dark:from-purple-900 dark:to-slate-900 flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-purple-900/5 dark:bg-black/40 group-hover:opacity-80 transition-all"></div>
+                        <i class="fa-solid fa-brain text-5xl text-purple-600 dark:text-purple-200 group-hover:scale-110 transition-transform"></i>
+                        <span class="absolute top-4 left-4 bg-purple-600 text-[10px] font-bold px-2 py-1 rounded text-white project-tag">AI/Data</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-title text-lg font-bold text-slate-950 dark:text-white mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">스마트 자율 독서 도우미 AI</h3>
+                        <p class="text-sm text-slate-600 dark:text-gray-400 line-clamp-2">Teachable Machine을 이용하여 책 표지 이미지를 인식하고, 어울리는 독후 활동을 제안하는 서비스입니다.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-4 card-badges">
+                            <span class="text-[10px] font-code bg-gray-100 dark:bg-dark-700 px-2 py-0.5 rounded text-slate-700 dark:text-gray-300">Python</span>
+                            <span class="text-[10px] font-code bg-gray-100 dark:bg-dark-700 px-2 py-0.5 rounded text-slate-700 dark:text-gray-300">TensorFlow</span>
+                            <span class="text-[10px] font-code bg-gray-100 dark:bg-dark-700 px-2 py-0.5 rounded text-slate-700 dark:text-gray-300">AI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="project-card bg-white dark:bg-dark-800 border border-gray-200 dark:border-dark-700 rounded-2xl overflow-hidden hover:border-brand-500 dark:hover:border-brand-500 transition-all duration-300 group cursor-pointer shadow-sm hover:shadow-xl animate-all" data-category="game" onclick="openModal(2)">
+                    <div class="relative h-48 bg-gradient-to-br from-rose-100 to-rose-200 dark:from-rose-900 dark:to-slate-900 flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-rose-900/5 dark:bg-black/40 group-hover:opacity-80 transition-all"></div>
+                        <i class="fa-solid fa-gamepad text-5xl text-rose-600 dark:text-rose-200 group-hover:scale-110 transition-transform"></i>
+                        <span class="absolute top-4 left-4 bg-rose-600 text-[10px] font-bold px-2 py-1 rounded text-white project-tag">Game</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-title text-lg font-bold text-slate-950 dark:text-white mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">언양 러너: 장애물 피하기 게임</h3>
+                        <p class="text-sm text-slate-600 dark:text-gray-400 line-clamp-2">웹 캔버스를 활용하여 제작한 러닝 액션 미니 게임입니다. 다가오는 시험지들을 뛰어넘는 컨셉입니다.</p>
+                        <div class="flex flex-wrap gap-1.5 mt-4 card-badges">
+                            <span class="text-[10px] font-code bg-gray-100 dark:bg-dark-700 px-2 py-0.5 rounded text-slate-700 dark:text-gray-300">HTML5 Canvas</span>
+                            <span class="text-[10px] font-code bg-gray-100 dark:bg-dark-700 px-2 py-0.5 rounded text-slate-700 dark:text-gray-300">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="py-20 bg-white dark:bg-dark-800/40 border-y border-gray-200 dark:border-dark-800 transition-colors duration-300 cat-translucent">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <div class="text-brand-600 dark:text-brand-500 font-code font-bold tracking-widest text-xs uppercase mb-2" id="skills-badge">
+                    TECH STACKS
+                </div>
+                <h2 class="font-title text-3xl font-bold text-slate-950 dark:text-white" id="skills-title">
+                    관심 기술
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Skill Group 1 -->
+                <div class="bg-gray-50 dark:bg-dark-800 p-6 rounded-2xl border border-gray-200 dark:border-dark-700 transition-colors duration-300">
+                    <h3 class="text-slate-950 dark:text-white font-bold text-lg mb-4 flex items-center gap-2">
+                        <i class="fa-brands fa-html5 text-orange-500" id="tech-icon-1"></i> Web Frontend
+                    </h3>
+                    <ul class="space-y-3 text-sm text-slate-600 dark:text-gray-400">
+                        <li class="flex justify-between items-center">
+                            <span>HTML5 / CSS3</span>
+                            <span class="badge text-brand-700 dark:text-brand-100 bg-brand-100 dark:bg-brand-900/40 text-[10px] font-semibold px-2 py-0.5 rounded-full">상</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span>JavaScript (ES6+)</span>
+                            <span class="badge text-brand-700 dark:text-brand-100 bg-brand-100 dark:bg-brand-900/40 text-[10px] font-semibold px-2 py-0.5 rounded-full">중상</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span>Tailwind CSS</span>
+                            <span class="badge text-brand-700 dark:text-brand-100 bg-brand-100 dark:bg-brand-900/40 text-[10px] font-semibold px-2 py-0.5 rounded-full">중</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Skill Group 2 -->
+                <div class="bg-gray-50 dark:bg-dark-800 p-6 rounded-2xl border border-gray-200 dark:border-dark-700 transition-colors duration-300">
+                    <h3 class="text-slate-950 dark:text-white font-bold text-lg mb-4 flex items-center gap-2">
+                        <i class="fa-brands fa-python text-yellow-600" id="tech-icon-2"></i> Programming & AI
+                    </h3>
+                    <ul class="space-y-3 text-sm text-slate-600 dark:text-gray-400">
+                        <li class="flex justify-between items-center">
+                            <span>Python Basics</span>
+                            <span class="badge text-brand-700 dark:text-brand-100 bg-brand-100 dark:bg-brand-900/40 text-[10px] font-semibold px-2 py-0.5 rounded-full">중상</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span>Teachable Machine AI</span>
+                            <span class="badge text-brand-700 dark:text-brand-100 bg-brand-100 dark:bg-brand-900/40 text-[10px] font-semibold px-2 py-0.5 rounded-full">상</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span>Arduino/IoT</span>
+                            <span class="badge text-brand-700 dark:text-brand-100 bg-brand-100 dark:bg-brand-900/40 text-[10px] font-semibold px-2 py-0.5 rounded-full">중</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Skill Group 3 -->
+                <div class="bg-gray-50 dark:bg-dark-800 p-6 rounded-2xl border border-gray-200 dark:border-dark-700 transition-colors duration-300">
+                    <h3 class="text-slate-950 dark:text-white font-bold text-lg mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-screwdriver-wrench text-blue-500" id="tech-icon-3"></i> Tools
+                    </h3>
+                    <ul class="space-y-3 text-sm text-slate-600 dark:text-gray-400">
+                        <li class="flex justify-between items-center">
+                            <span>Git & GitHub</span>
+                            <span class="badge text-brand-700 dark:text-brand-100 bg-brand-100 dark:bg-brand-900/40 text-[10px] font-semibold px-2 py-0.5 rounded-full">중</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span>VS Code</span>
+                            <span class="badge text-brand-700 dark:text-brand-100 bg-brand-100 dark:bg-brand-900/40 text-[10px] font-semibold px-2 py-0.5 rounded-full">상</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span>Figma (UI Design)</span>
+                            <span class="badge text-brand-700 dark:text-brand-100 bg-brand-100 dark:bg-brand-900/40 text-[10px] font-semibold px-2 py-0.5 rounded-full">중</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guestbook Section (Feedback) -->
+    <section id="guestbook" class="py-20">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <div class="text-brand-600 dark:text-brand-500 font-code font-bold tracking-widest text-xs uppercase mb-2" id="guestbook-badge">
+                    GUESTBOOK
+                </div>
+                <h2 class="font-title text-3xl font-bold text-slate-950 dark:text-white" id="guestbook-title">
+                    동방 방명록 & 피드백
+                </h2>
+                <p class="text-slate-600 dark:text-gray-400 text-sm mt-2">방문한 흔적을 남겨주세요! 피드백은 준영이의 개발 동력이 됩니다.</p>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-8">
+                <!-- Form Box -->
+                <div id="guestbook-form" class="md:col-span-2 bg-white dark:bg-dark-800 p-6 rounded-2xl border border-gray-200 dark:border-dark-700 h-fit shadow-sm transition-colors duration-300">
+                    <h3 class="text-slate-950 dark:text-white font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-pen-nib text-brand-600"></i> 방명록 쓰기</h3>
+                    <form id="guestbook-form-inner" onsubmit="addMessage(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-slate-500 dark:text-gray-400 mb-1">이름/닉네임</label>
+                            <input type="text" id="sender-name" required placeholder="예: 정보샘, 홍길동" class="w-full bg-gray-50 dark:bg-dark-900 border border-gray-200 dark:border-dark-700 rounded-xl px-4 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-500 dark:text-gray-400 mb-1">한마디</label>
+                            <textarea id="sender-message" required rows="3" placeholder="멋진 포트폴리오네요!" class="w-full bg-gray-50 dark:bg-dark-900 border border-gray-200 dark:border-dark-700 rounded-xl px-4 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-brand-500 resize-none"></textarea>
+                        </div>
+                        <button type="submit" id="submit-btn" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-semibold py-2.5 rounded-xl transition-all text-sm shadow-md hover:shadow-lg">
+                            메시지 남기기
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Messages List Box -->
+                <div class="md:col-span-3 flex flex-col space-y-4 max-h-[350px] overflow-y-auto pr-2" id="guestbook-list">
+                    <!-- Default items dynamically listed -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-dark-800 border border-gray-200 dark:border-dark-700 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 relative" id="modal-content">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white bg-gray-100 dark:bg-dark-900/50 hover:bg-gray-200 dark:hover:bg-dark-900 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="p-6">
+                <span id="modal-category" class="bg-brand-600 text-[9px] font-bold px-2 py-0.5 rounded text-white tracking-widest uppercase">WEB</span>
+                <h3 id="modal-title" class="font-title text-2xl font-bold text-slate-950 dark:text-white mt-3 mb-2">프로젝트 이름</h3>
+                <div class="flex flex-wrap gap-1.5 mb-6" id="modal-tags">
+                    <!-- Tags dynamic -->
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="text-xs font-bold text-brand-600 dark:text-brand-500 tracking-wider uppercase mb-1 modal-subheading">프로젝트 소개</h4>
+                        <p id="modal-desc" class="text-sm text-slate-700 dark:text-gray-300 leading-relaxed">프로젝트에 대한 세부 설명이 들어갑니다.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-brand-600 dark:text-brand-500 tracking-wider uppercase mb-1 modal-subheading">주요 기능</h4>
+                        <ul id="modal-features" class="list-disc pl-4 text-sm text-slate-600 dark:text-gray-400 space-y-1">
+                            <!-- Features dynamic -->
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-brand-600 dark:text-brand-500 tracking-wider uppercase mb-1 modal-subheading">앞으로의 개발 계획</h4>
+                        <p id="modal-plan" class="text-sm text-slate-600 dark:text-gray-400">앞으로 기능 개선을 위해 추가하고 싶은 요소들입니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 dark:border-dark-800 py-8 bg-white dark:bg-dark-900 text-center text-xs text-slate-500 dark:text-gray-500 transition-colors duration-300">
+        <p>© 2026 전준영. Built with Tailwind CSS & JavaScript for Information Club Exhibition.</p>
+        <p class="mt-1">울산 언양고등학교 정보동아리 프로젝트 쇼케이스</p>
+    </footer>
+
+    <!-- Interactive Logic Scripts -->
+    <script>
+        // Project Data Store
+        const projects = [
+            {
+                title: "언양고 급식 정보 알리미",
+                category: "web",
+                categoryLabel: "Web App",
+                desc: "교육부 NEIS 오픈 API를 파싱하여 복잡한 과정 없이 우리 학교의 매일 급식단표와 알레르기 유발 정보, 예상 칼로리를 깔끔한 디자인으로 제공하는 스마트폰 최적화 웹앱입니다. 바쁜 점심시간 학생들에게 큰 인기를 끌었습니다.",
+                tags: ["HTML", "CSS", "JavaScript", "NEIS API", "Responsive Web"],
+                features: [
+                    "자동 날짜 파악 후 오늘의 점심 식단 우선 노출",
+                    "나만의 알레르기 경고 지정 기능",
+                    "주간 식단 한눈에 보기"
+                ],
+                plan: "학교 학생들과 소통하여 매주 급식 건의사항을 올릴 수 있는 익명 자유게시판을 웹앱 내부에 추가할 계획입니다."
+            },
+            {
+                title: "스마트 자율 독서 도우미 AI",
+                category: "ai",
+                categoryLabel: "AI/Data",
+                desc: "구글의 Teachable Machine 이미지 분석 모델을 연동하여, 고등학교 필독서 표지를 카메라로 스캔하면 책의 내용을 AI가 분석하여 가장 유익한 독후 활동 아이디어(독서 감상문 개요, 토론 주제 등)를 생성하여 학생들에게 출력하는 프로젝트입니다.",
+                tags: ["Python", "Tensorflow", "Teachable Machine", "JavaScript"],
+                features: [
+                    "도서 표지 실시간 이미지 분류 AI 학습 모델 구현",
+                    "사용자 정의 북 큐레이션 추천 알고리즘 설계",
+                    "반응형 웹 UI를 이용한 간단한 카메라 작동 방식"
+                ],
+                plan: "더 다양한 필독서 데이터베이스를 구축하고 이미지 분류 정확도를 95% 이상으로 높이기 위해 데이터를 보강할 예정입니다."
+            },
+            {
+                title: "언양 러너: 장애물 피하기 게임",
+                category: "game",
+                categoryLabel: "Game/Fun",
+                desc: "HTML5 Canvas 요소 위에 JavaScript 게임 루프를 직접 설계하여 제작한 횡스크롤 플랫포머 장애물 러닝 미니게임입니다. 전준영 캐릭터가 등교 중에 날아오는 시험지, 교과서, 종소리 장애물들을 타이밍에 맞춰 피하는 재미있는 학업 탈출 컨셉입니다.",
+                tags: ["HTML5 Canvas", "Vanilla JS", "Game Loop", "Physics Engine"],
+                features: [
+                    "중력 가속도 및 점프 물리 알고리즘 설계",
+                    "시간 경과에 따른 난이도(장애물 접근 속도) 상승 로직",
+                    "로컬 최고 점수(High Score) 브라우저 저장"
+                ],
+                plan: "게임 중간에 점수를 회복할 수 있는 급식 아이템(우유, 급식판)과 무적 버프 요소를 추가하여 더욱 즐거운 게임플레이 경험을 제공할 예정입니다."
+            }
+        ];
+
+        // Guestbook initial data
+        let messages = [
+            { name: "정보부장", text: "준영아! 포트폴리오 디자인이 너무 깔끔하고 좋네. 우리 동아리 자랑이다!", date: "2026.05.28" },
+            { name: "김태형 (친구)", text: "언양 러너 게임 너무 중독성 있어ㅋㅋㅋ 최고 점수 달성했다!", date: "2026.05.29" },
+            { name: "동아리 지도교사", text: "학업과 동아리 활동을 병행하면서 이런 훌륭한 수준의 결과물을 만들어내다니 대견하네요.", date: "2026.05.30" }
+        ];
+
+        // Theme Management Logic
+        function initTheme() {
+            // 로컬 스토리지에 저장된 테마 확인, 없으면 시스템 환경 탐색
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+                document.documentElement.classList.add('dark');
+                updateThemeIcon(true);
+            } else {
+                document.documentElement.classList.remove('dark');
+                updateThemeIcon(false);
+            }
+
+            // 고양이 테마 확인
+            const savedCatMode = localStorage.getItem('catMode');
+            if (savedCatMode === 'active') {
+                document.getElementById('main-body').classList.add('cat-active');
+                updateCatButton(true);
+                applyCatThemeContent(true);
+            }
+        }
+
+        // 테마 토글 처리
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.contains('dark');
+            if (isDark) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                updateThemeIcon(false);
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                updateThemeIcon(true);
+            }
+        }
+
+        // 테마 아이콘 설정
+        function updateThemeIcon(isDark) {
+            const icon = document.getElementById('theme-icon');
+            if (isDark) {
+                icon.className = "fa-solid fa-sun text-lg text-amber-500 animate-pulse";
+                icon.setAttribute('title', '라이트 모드로 전환');
+            } else {
+                icon.className = "fa-solid fa-moon text-lg text-indigo-600";
+                icon.setAttribute('title', '다크 모드로 전환');
+            }
+        }
+
+        // Cat Theme Toggle
+        function toggleCatMode() {
+            const body = document.getElementById('main-body');
+            const isCat = body.classList.contains('cat-active');
+
+            if (isCat) {
+                body.classList.remove('cat-active');
+                localStorage.setItem('catMode', 'inactive');
+                updateCatButton(false);
+                applyCatThemeContent(false);
+            } else {
+                body.classList.add('cat-active');
+                localStorage.setItem('catMode', 'active');
+                updateCatButton(true);
+                applyCatThemeContent(true);
+            }
+        }
+
+        // 고양이 모드 버튼 활성화 효과
+        function updateCatButton(isActive) {
+            const btn = document.getElementById('cat-btn');
+            if (isActive) {
+                btn.classList.add('border-rose-300', 'bg-rose-100', 'dark:bg-cat-900');
+            } else {
+                btn.classList.remove('border-rose-300', 'bg-rose-100', 'dark:bg-cat-900');
+            }
+        }
+
+        // 고양이 모드 전용 텍스트 및 이펙트 치환
+        function applyCatThemeContent(isActive) {
+            const avatar = document.getElementById('avatar-icon');
+            const aboutBadge = document.getElementById('about-badge');
+            const aboutTitle = document.getElementById('about-title');
+            const cardIcon1 = document.getElementById('card-icon-1');
+            const cardIcon2 = document.getElementById('card-icon-2');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (isActive) {
+                if(avatar) avatar.className = "fa-solid fa-cat text-6xl text-rose-400 mb-4 animate-bounce";
+                if(aboutBadge) aboutBadge.textContent = "MEOW ABOUT ME";
+                if(aboutTitle) aboutTitle.textContent = "호기심 많고, 사뿐하게 코딩합니다 야옹!";
+                if(cardIcon1) cardIcon1.innerHTML = '<i class="fa-solid fa-paw text-rose-400"></i>';
+                if(cardIcon2) cardIcon2.innerHTML = '<i class="fa-solid fa-fish text-rose-400"></i>';
+                if(submitBtn) submitBtn.className = "w-full bg-rose-500 hover:bg-rose-400 text-white font-semibold py-2.5 rounded-xl transition-all text-sm shadow-md hover:shadow-lg";
+            } else {
+                if(avatar) avatar.className = "fa-solid fa-laptop-code text-6xl text-brand-600 dark:text-brand-500 mb-4 animate-bounce";
+                if(aboutBadge) aboutBadge.textContent = "ABOUT ME";
+                if(aboutTitle) aboutTitle.textContent = "즐겁게 몰입하고, 끈기 있게 구현합니다.";
+                if(cardIcon1) cardIcon1.innerHTML = '<i class="fa-solid fa-code"></i>';
+                if(cardIcon2) cardIcon2.innerHTML = '<i class="fa-solid fa-graduation-cap"></i>';
+                if(submitBtn) submitBtn.className = "w-full bg-brand-600 hover:bg-brand-500 text-white font-semibold py-2.5 rounded-xl transition-all text-sm shadow-md hover:shadow-lg";
+            }
+            renderGuestbook(); // 방명록 아이콘 테마 적용을 위해 다시 렌더링
+        }
+
+        // Render Guestbook
+        function renderGuestbook() {
+            const listContainer = document.getElementById('guestbook-list');
+            const body = document.getElementById('main-body');
+            const isCatActive = body.classList.contains('cat-active');
+            listContainer.innerHTML = '';
+            
+            messages.slice().reverse().forEach(msg => {
+                const item = document.createElement('div');
+                item.className = "bg-white dark:bg-dark-800 p-4 rounded-xl border border-gray-200 dark:border-dark-700 space-y-1 transform transition-all duration-300 hover:border-brand-500/50 dark:hover:border-brand-500/50 shadow-sm";
+                
+                const badgeIcon = isCatActive 
+                    ? `<i class="fa-solid fa-paw text-xs text-rose-400"></i>` 
+                    : `<i class="fa-solid fa-user-tag text-xs text-brand-600 dark:text-brand-500"></i>`;
+
+                item.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                            ${badgeIcon} ${msg.name}
+                        </span>
+                        <span class="text-[10px] text-gray-500">${msg.date}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-gray-400 mt-1">${msg.text}</p>
+                `;
+                listContainer.appendChild(item);
+            });
+        }
+
+        // Add Guestbook Message
+        function addMessage(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('sender-name');
+            const messageInput = document.getElementById('sender-message');
+
+            const newMsg = {
+                name: nameInput.value.trim(),
+                text: messageInput.value.trim(),
+                date: new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').slice(0, -1)
+            };
+
+            messages.push(newMsg);
+            renderGuestbook();
+
+            // Clear inputs
+            nameInput.value = '';
+            messageInput.value = '';
+
+            // Soft feedback action
+            const submitBtn = document.getElementById('submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = '야옹! 메시지 등록 완료 🐾';
+            submitBtn.classList.add('bg-emerald-600');
+            setTimeout(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.classList.remove('bg-emerald-600');
+            }, 2000);
+        }
+
+        // Filter projects
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('#filter-buttons button');
+
+            // Reset active button styles
+            buttons.forEach(btn => {
+                btn.className = "filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-dark-800 text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white border border-gray-200 dark:border-transparent transition-all shadow-sm";
+            });
+
+            // Find clicked button to style it active
+            event.target.className = "filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-brand-600 text-white transition-all";
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                    card.classList.add('animate-fade-in');
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Project Modals
+        function openModal(index) {
+            const data = projects[index];
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-category').textContent = data.categoryLabel;
+            document.getElementById('modal-desc').textContent = data.desc;
+            document.getElementById('modal-plan').textContent = data.plan;
+
+            // Tags
+            const tagContainer = document.getElementById('modal-tags');
+            tagContainer.innerHTML = '';
+            data.tags.forEach(tag => {
+                const tagEl = document.createElement('span');
+                tagEl.className = "text-[10px] font-code bg-gray-100 dark:bg-dark-700 px-2 py-0.5 rounded text-brand-700 dark:text-brand-100 border border-brand-500/10";
+                tagEl.textContent = tag;
+                tagContainer.appendChild(tagEl);
+            });
+
+            // Features list
+            const featureContainer = document.getElementById('modal-features');
+            featureContainer.innerHTML = '';
+            data.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                featureContainer.appendChild(li);
+            });
+
+            // Show Modal with animation
+            const modal = document.getElementById('project-modal');
+            const content = document.getElementById('modal-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('project-modal');
+            const content = document.getElementById('modal-content');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 200);
+        }
+
+        function scrollToGuestbook() {
+            document.getElementById('guestbook').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Close modal on click outside content
+        window.onclick = function(event) {
+            const modal = document.getElementById('project-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Initialize state
+        window.onload = function() {
+            initTheme();
+            renderGuestbook();
+        }
+    </script>
+</body>
+</html>
